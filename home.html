@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Booking Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* ===========================
+   Bus Booking Management System
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#333;
+}
+
+/* Header */
+
+header{
+    background:#d84e55;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo h1{
+    font-size:30px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* Hero */
+
+.hero{
+    height:500px;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1600");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.btn{
+    background:#d84e55;
+    color:white;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:8px;
+    font-size:18px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#b63c42;
+}
+
+/* Search Section */
+
+.search{
+    width:90%;
+    max-width:1100px;
+    background:white;
+    margin:-60px auto 50px;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.search h2{
+    text-align:center;
+    color:#d84e55;
+    margin-bottom:25px;
+}
+
+.search form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.search input,
+.search select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+.search button{
+    background:#d84e55;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:18px;
+    padding:12px;
+}
+
+.search button:hover{
+    background:#b63c42;
+}
+
+/* Popular Routes */
+
+.routes{
+    width:90%;
+    margin:auto;
+    padding:40px 0;
+}
+
+.routes h2{
+    text-align:center;
+    color:#d84e55;
+    margin-bottom:30px;
+}
+
+.route-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.route-card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.route-card:hover{
+    transform:translateY(-8px);
+}
+
+.route-card h3{
+    color:#d84e55;
+    margin-bottom:15px;
+}
+
+.route-card p{
+    margin-bottom:15px;
+}
+
+.route-card button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#d84e55;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.route-card button:hover{
+    background:#b63c42;
+}
+
+/* Services */
+
+.services{
+    background:white;
+    padding:60px 30px;
+}
+
+.services h2{
+    text-align:center;
+    color:#d84e55;
+    margin-bottom:40px;
+}
+
+.service-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.service{
+    background:#f8f8f8;
+    padding:25px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.service:hover{
+    transform:scale(1.05);
+}
+
+.service h3{
+    margin-bottom:15px;
+    color:#d84e55;
+}
+
+/* Offers */
+
+.offers{
+    width:90%;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.offers h2{
+    text-align:center;
+    color:#d84e55;
+    margin-bottom:25px;
+}
+
+.offers ul{
+    list-style:none;
+}
+
+.offers li{
+    padding:15px;
+    border-bottom:1px solid #ddd;
+    font-size:18px;
+}
+
+/* Footer */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:50px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    text-align:center;
+}
+
+nav ul{
+    flex-direction:column;
+    margin-top:15px;
+}
+
+nav ul li{
+    margin:10px 0;
+}
+
+.hero h2{
+    font-size:35px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.search{
+    margin-top:20px;
+}
+
+}
+</style>
+
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+<h1>🚌 Bus Booking System</h1>
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+
+<li><a href="#">Book Ticket</a></li>
+
+<li><a href="#">Bus Routes</a></li>
+
+<li><a href="#">My Booking</a></li>
+
+<li><a href="#">Contact</a></li>
+
+<li><a href="#">Login</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+<h2>Travel Safe & Comfortable</h2>
+
+<p>Book your bus tickets online with easy seat selection and secure payment.</p>
+
+<a href="#search" class="btn">Book Now</a>
+
+</section>
+
+<!-- Search Bus -->
+
+<section class="search" id="search">
+
+<h2>Search Bus</h2>
+
+<form>
+
+<input type="text" placeholder="From">
+
+<input type="text" placeholder="To">
+
+<input type="date">
+
+<select>
+
+<option>Select Bus Type</option>
+
+<option>AC Sleeper</option>
+
+<option>Non AC Sleeper</option>
+
+<option>Luxury</option>
+
+<option>Express</option>
+
+</select>
+
+<button type="submit">Search Bus</button>
+
+</form>
+
+</section>
+
+<!-- Popular Routes -->
+
+<section class="routes">
+
+<h2>Popular Bus Routes</h2>
+
+<div class="route-container">
+
+<div class="route-card">
+
+<h3>Bangalore → Mysore</h3>
+
+<p>Starting from ₹450</p>
+
+<button>View Buses</button>
+
+</div>
+
+<div class="route-card">
+
+<h3>Bangalore → Chennai</h3>
+
+<p>Starting from ₹850</p>
+
+<button>View Buses</button>
+
+</div>
+
+<div class="route-card">
+
+<h3>Mysore → Mangalore</h3>
+
+<p>Starting from ₹650</p>
+
+<button>View Buses</button>
+
+</div>
+
+<div class="route-card">
+
+<h3>Hyderabad → Bangalore</h3>
+
+<p>Starting from ₹950</p>
+
+<button>View Buses</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Services -->
+
+<section class="services">
+
+<h2>Why Choose Us?</h2>
+
+<div class="service-container">
+
+<div class="service">
+
+<h3>🚌 500+ Buses</h3>
+
+<p>Travel with trusted bus operators across India.</p>
+
+</div>
+
+<div class="service">
+
+<h3>💺 Easy Seat Booking</h3>
+
+<p>Select your favorite seat before booking.</p>
+
+</div>
+
+<div class="service">
+
+<h3>💳 Secure Payment</h3>
+
+<p>Fast and secure online payment options.</p>
+
+</div>
+
+<div class="service">
+
+<h3>📍 Live Bus Tracking</h3>
+
+<p>Track your bus location in real time.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Offers -->
+
+<section class="offers">
+
+<h2>Today's Offers</h2>
+
+<ul>
+
+<li>🎁 Flat 20% OFF on First Booking</li>
+
+<li>💳 ₹150 Cashback using UPI</li>
+
+<li>🎫 Free Cancellation on Selected Routes</li>
+
+<li>🏷️ Student Discount Available</li>
+
+</ul>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<h3>Bus Booking Management System</h3>
+
+<p>Email : support@busbooking.com</p>
+
+<p>Phone : +91 9876543210</p>
+
+<p>© 2026 All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

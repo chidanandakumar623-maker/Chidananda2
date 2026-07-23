@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Bus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <style>
+        /* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f8;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header{
+    background:#0d47a1;
+    color:#fff;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo i{
+    font-size:32px;
+}
+
+header h1{
+    font-size:28px;
+}
+
+/* ==========================
+   CONTAINER
+========================== */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:35px auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card h2{
+    color:#0d47a1;
+    margin-bottom:25px;
+    text-align:center;
+}
+
+/* ==========================
+   BUS INFO
+========================== */
+
+.bus-info{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.bus-info div{
+    background:#f5f7fb;
+    border-radius:10px;
+    padding:18px;
+    text-align:center;
+}
+
+.bus-info b{
+    color:#0d47a1;
+}
+
+.bus-info p{
+    margin-top:8px;
+    font-size:18px;
+}
+
+/* ==========================
+   ROUTE
+========================== */
+
+.route{
+    position:relative;
+    margin:60px 20px;
+    height:100px;
+}
+
+.line{
+    position:absolute;
+    top:35px;
+    left:0;
+    width:100%;
+    height:6px;
+    background:#cfd8dc;
+    border-radius:10px;
+}
+
+#bus{
+    position:absolute;
+    top:0;
+    left:0;
+    font-size:38px;
+    transition:left 1s ease;
+    z-index:10;
+}
+
+.stop{
+    position:absolute;
+    top:50px;
+    transform:translateX(-50%);
+    text-align:center;
+    font-size:13px;
+    font-weight:bold;
+    color:#333;
+}
+
+.stop::before{
+    content:"";
+    display:block;
+    width:14px;
+    height:14px;
+    background:#0d47a1;
+    border-radius:50%;
+    margin:0 auto 8px;
+}
+
+/* ==========================
+   DETAILS
+========================== */
+
+.details{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-top:30px;
+}
+
+.box{
+    background:#f8f9fc;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.box h3{
+    color:#0d47a1;
+    margin-bottom:10px;
+}
+
+.box p{
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:35px;
+}
+
+.buttons button{
+    background:#0d47a1;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.buttons button:hover{
+    background:#1565c0;
+    transform:translateY(-2px);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.bus-info,
+.details{
+    grid-template-columns:repeat(2,1fr);
+}
+
+header{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+}
+
+}
+
+@media(max-width:600px){
+
+.bus-info,
+.details{
+    grid-template-columns:1fr;
+}
+
+.route{
+    overflow-x:auto;
+}
+
+.buttons{
+    flex-direction:column;
+}
+
+.buttons button{
+    width:100%;
+}
+
+header h1{
+    font-size:22px;
+}
+
+.logo h2{
+    font-size:20px;
+}
+
+}
+    </style>
+
+<header>
+
+    <div class="logo">
+        <i class="fa-solid fa-bus"></i>
+        <h2>SwiftBus</h2>
+    </div>
+
+    <h1>Live Bus Tracking</h1>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Bengaluru → Mysuru</h2>
+
+<div class="bus-info">
+
+<div>
+<b>Bus Number</b>
+<p>KA-01 AB 1234</p>
+</div>
+
+<div>
+<b>Driver</b>
+<p>Ramesh Kumar</p>
+</div>
+
+<div>
+<b>Speed</b>
+<p id="speed">50 km/h</p>
+</div>
+
+<div>
+<b>Status</b>
+<p id="status">Running</p>
+</div>
+
+</div>
+
+<hr>
+
+<div class="route">
+
+<div class="line"></div>
+
+<div id="bus">🚌</div>
+
+<div class="stop" style="left:0%">Bengaluru</div>
+
+<div class="stop" style="left:12%">Kengeri</div>
+
+<div class="stop" style="left:25%">Bidadi</div>
+
+<div class="stop" style="left:38%">Ramanagara</div>
+
+<div class="stop" style="left:50%">Channapatna</div>
+
+<div class="stop" style="left:63%">Maddur</div>
+
+<div class="stop" style="left:75%">Mandya</div>
+
+<div class="stop" style="left:88%">Srirangapatna</div>
+
+<div class="stop" style="left:100%">Mysuru</div>
+
+</div>
+
+<br><br>
+
+<div class="details">
+
+<div class="box">
+<h3>Current Location</h3>
+<p id="currentLocation">Bengaluru</p>
+</div>
+
+<div class="box">
+<h3>Next Stop</h3>
+<p id="nextStop">Kengeri</p>
+</div>
+
+<div class="box">
+<h3>ETA</h3>
+<p id="eta">2 hr 30 min</p>
+</div>
+
+<div class="box">
+<h3>Journey Progress</h3>
+<p id="progress">0%</p>
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="startTracking()">
+▶ Start
+</button>
+
+<button onclick="pauseTracking()">
+⏸ Pause
+</button>
+
+<button onclick="previousStop()">
+⏮ Previous
+</button>
+
+<button onclick="nextStop()">
+⏭ Next
+</button>
+
+<button onclick="resetTracking()">
+🔄 Reset
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+    // ===========================
+// BUS STOPS
+// ===========================
+
+const stops = [
+    "Bengaluru",
+    "Kengeri",
+    "Bidadi",
+    "Ramanagara",
+    "Channapatna",
+    "Maddur",
+    "Mandya",
+    "Srirangapatna",
+    "Mysuru"
+];
+
+// ETA for each stop
+const etaList = [
+    "2 hr 30 min",
+    "2 hr 10 min",
+    "1 hr 50 min",
+    "1 hr 30 min",
+    "1 hr 10 min",
+    "55 min",
+    "35 min",
+    "15 min",
+    "Arrived"
+];
+
+// Bus speed simulation
+const speedList = [
+    "50 km/h",
+    "55 km/h",
+    "60 km/h",
+    "58 km/h",
+    "62 km/h",
+    "60 km/h",
+    "55 km/h",
+    "45 km/h",
+    "0 km/h"
+];
+
+let current = 0;
+let timer = null;
+
+// ===========================
+// UPDATE SCREEN
+// ===========================
+
+function updateBus(){
+
+    let percent = (current / (stops.length - 1)) * 100;
+
+    document.getElementById("bus").style.left = percent + "%";
+
+    document.getElementById("currentLocation").innerHTML = stops[current];
+
+    document.getElementById("progress").innerHTML =
+        Math.round(percent) + "%";
+
+    document.getElementById("speed").innerHTML =
+        speedList[current];
+
+    document.getElementById("eta").innerHTML =
+        etaList[current];
+
+    if(current < stops.length-1){
+
+        document.getElementById("nextStop").innerHTML =
+            stops[current+1];
+
+        document.getElementById("status").innerHTML =
+            "Running";
+
+    }
+    else{
+
+        document.getElementById("nextStop").innerHTML =
+            "Destination Reached";
+
+        document.getElementById("status").innerHTML =
+            "Arrived";
+
+        clearInterval(timer);
+
+    }
+
+}
+
+// ===========================
+// START AUTO TRACKING
+// ===========================
+
+function startTracking(){
+
+    if(timer!=null)
+        return;
+
+    timer = setInterval(function(){
+
+        if(current < stops.length-1){
+
+            current++;
+
+            updateBus();
+
+        }
+
+    },5000);
+
+}
+
+// ===========================
+// PAUSE
+// ===========================
+
+function pauseTracking(){
+
+    clearInterval(timer);
+
+    timer = null;
+
+    document.getElementById("status").innerHTML =
+        "Paused";
+
+}
+
+// ===========================
+// NEXT STOP
+// ===========================
+
+function nextStop(){
+
+    if(current < stops.length-1){
+
+        current++;
+
+        updateBus();
+
+    }
+
+}
+
+// ===========================
+// PREVIOUS STOP
+// ===========================
+
+function previousStop(){
+
+    if(current > 0){
+
+        current--;
+
+        updateBus();
+
+    }
+
+}
+
+// ===========================
+// RESET
+// ===========================
+
+function resetTracking(){
+
+    clearInterval(timer);
+
+    timer = null;
+
+    current = 0;
+
+    updateBus();
+
+}
+
+// ===========================
+// INITIAL LOAD
+// ===========================
+
+updateBus();
+</script>
+
+</body>
+</html>

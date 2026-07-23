@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🚌 Bus Management System</h1>
+
+    <div class="admin">
+        Welcome Admin |
+        <a href="login.html">Logout</a>
+    </div>
+</header>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="routes.html">Routes</a>
+    <a href="booking.html">Booking</a>
+    <a href="passengers.html">Passengers</a>
+    <a href="reports.html">Reports</a>
+</nav>
+
+<div class="container">
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🚍</h3>
+            <h1>25</h1>
+            <p>Total Buses</p>
+        </div>
+
+        <div class="card">
+            <h3>👥</h3>
+            <h1>150</h1>
+            <p>Passengers</p>
+        </div>
+
+        <div class="card">
+            <h3>🎫</h3>
+            <h1>90</h1>
+            <p>Tickets Booked</p>
+        </div>
+
+        <div class="card">
+            <h3>🛣️</h3>
+            <h1>40</h1>
+            <p>Routes</p>
+        </div>
+
+    </div>
+
+    <div class="schedule">
+
+        <h2>Today's Schedule</h2>
+
+        <table>
+
+            <tr>
+                <th>Bus No</th>
+                <th>Route</th>
+                <th>Departure</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Bangalore → Mysore</td>
+                <td>07:00 AM</td>
+                <td class="on">On Time</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Bangalore → Hassan</td>
+                <td>09:00 AM</td>
+                <td class="delay">Delayed</td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Bangalore → Mangalore</td>
+                <td>11:30 AM</td>
+                <td class="on">On Time</td>
+            </tr>
+
+            <tr>
+                <td>104</td>
+                <td>Bangalore → Hubli</td>
+                <td>02:00 PM</td>
+                <td class="on">On Time</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Bus Management System
+</footer>
+
+</body>
+</html>

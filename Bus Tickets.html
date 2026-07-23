@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Booking</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    #busResults{
+    margin-top:30px;
+}
+
+.bus-card{
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.bus-card h3{
+    color:#d84b55;
+}
+
+.bus-info{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:15px 0;
+}
+
+.bookBtn{
+    background:#d84b55;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.bookBtn:hover{
+    background:#b93040;
+}
+
+#bookingSuccess{
+    background:#e8ffe8;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+</style>
+<body>
+
+<div class="container">
+
+    <h1>Bus Tickets</h1>
+
+    <form id="busForm">
+
+        <div class="form-group">
+            <label for="source">From</label>
+            <input
+                type="text"
+                id="source"
+                placeholder="Enter Source City"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="destination">To</label>
+            <input
+                type="text"
+                id="destination"
+                placeholder="Enter Destination City"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="date">Journey Date</label>
+            <input
+                type="date"
+                id="date"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="busType">Bus Type</label>
+
+            <select id="busType" required>
+                <option value="">Select Bus Type</option>
+                <option value="AC Sleeper">AC Sleeper</option>
+                <option value="AC Seater">AC Seater</option>
+                <option value="Non AC">Non AC</option>
+                <option value="Luxury">Luxury</option>
+            </select>
+        </div>
+
+        <button
+            type="button"
+            class="search-btn"
+            onclick="searchBus()">
+            Search Buses
+        </button>
+
+    </form>
+
+    <!-- Search Result -->
+    <div id="busResults"></div>
+
+    <!-- Booking Success -->
+    <div id="bookingSuccess" style="display:none;">
+        <h2>✅ Booking Successful</h2>
+        <p id="ticketDetails"></p>
+    </div>
+
+</div>
+
+<script>
+
+    const buses=[
+
+{
+source:"Bengaluru",
+destination:"Mysuru",
+type:"AC Sleeper",
+busName:"KSRTC Airavat",
+time:"07:00 AM",
+fare:450,
+seats:25
+},
+
+{
+source:"Bengaluru",
+destination:"Mangalore",
+type:"Non AC",
+busName:"VRL Travels",
+time:"09:30 AM",
+fare:650,
+seats:18
+},
+
+{
+source:"Bengaluru",
+destination:"Hubli",
+type:"AC Seater",
+busName:"SRS Travels",
+time:"11:00 AM",
+fare:550,
+seats:20
+},
+
+{
+source:"Mysuru",
+destination:"Bengaluru",
+type:"AC Sleeper",
+busName:"KSRTC Rajahamsa",
+time:"05:00 PM",
+fare:400,
+seats:30
+}
+
+];
+
+function searchBus(){
+
+let from=document.getElementById("source").value.trim();
+let to=document.getElementById("destination").value.trim();
+let date=document.getElementById("date").value;
+let type=document.getElementById("busType").value;
+
+if(from==""||to==""||date==""||type==""){
+
+alert("Please fill all fields.");
+return;
+
+}
+
+let result=document.getElementById("busResults");
+
+result.innerHTML="";
+
+let available=buses.filter(bus=>
+
+bus.source.toLowerCase()==from.toLowerCase()
+
+&&
+
+bus.destination.toLowerCase()==to.toLowerCase()
+
+&&
+
+bus.type==type
+
+);
+
+if(available.length==0){
+
+result.innerHTML="<h2>No Buses Available.</h2>";
+
+return;
+
+}
+
+available.forEach((bus,index)=>{
+
+result.innerHTML+=`
+
+<div class="bus-card">
+
+<h3>${bus.busName}</h3>
+
+<div class="bus-info">
+
+<div>
+<b>Departure</b><br>
+${bus.time}
+</div>
+
+<div>
+<b>Fare</b><br>
+₹${bus.fare}
+</div>
+
+<div>
+<b>Seats</b><br>
+${bus.seats}
+</div>
+
+<div>
+<b>Bus Type</b><br>
+${bus.type}
+</div>
+
+</div>
+
+<button class="bookBtn" onclick="bookTicket(${index})">
+Book Now
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function bookTicket(index){
+
+let bus=buses[index];
+
+if(bus.seats==0){
+
+alert("Seats Full");
+return;
+
+}
+
+bus.seats--;
+
+document.getElementById("bookingSuccess").style.display="block";
+
+document.getElementById("ticketDetails").innerHTML=`
+
+<b>Bus :</b> ${bus.busName}<br><br>
+
+<b>Route :</b> ${bus.source} → ${bus.destination}<br><br>
+
+<b>Departure :</b> ${bus.time}<br><br>
+
+<b>Fare :</b> ₹${bus.fare}<br><br>
+
+<b>Status :</b> Confirmed ✅
+
+`;
+
+searchBus();
+
+}
+</script>
+
+</body>
+</html>

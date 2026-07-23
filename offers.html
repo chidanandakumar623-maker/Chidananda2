@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Booking Offers</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#d84b55;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.offer-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+text-align:center;
+transition:.3s;
+}
+
+.offer-card:hover{
+transform:translateY(-5px);
+}
+
+.offer-card h2{
+color:#d84b55;
+margin-bottom:10px;
+}
+
+.offer-card h1{
+font-size:40px;
+color:#28a745;
+margin:15px 0;
+}
+
+.offer-card p{
+margin:10px 0;
+color:#555;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+background:#d84b55;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#b93242;
+}
+
+#message{
+width:90%;
+margin:20px auto;
+display:none;
+background:#d4edda;
+padding:20px;
+border-radius:8px;
+font-size:18px;
+font-weight:bold;
+color:#155724;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎁 Bus Booking Offers</h1>
+<p>Save More on Every Journey</p>
+
+</header>
+
+<div class="container">
+
+<div class="offer-card">
+
+<h2>First Booking Offer</h2>
+
+<h1>50% OFF</h1>
+
+<p>Applicable on your first bus ticket.</p>
+
+<button onclick="claimOffer('FIRST50')">
+Claim Offer
+</button>
+
+</div>
+
+<div class="offer-card">
+
+<h2>Weekend Special</h2>
+
+<h1>30% OFF</h1>
+
+<p>Travel every Saturday & Sunday.</p>
+
+<button onclick="claimOffer('WEEKEND30')">
+Claim Offer
+</button>
+
+</div>
+
+<div class="offer-card">
+
+<h2>Student Offer</h2>
+
+<h1>20% OFF</h1>
+
+<p>Valid Student ID Required.</p>
+
+<button onclick="claimOffer('STUDENT20')">
+Claim Offer
+</button>
+
+</div>
+
+<div class="offer-card">
+
+<h2>Festival Offer</h2>
+
+<h1>40% OFF</h1>
+
+<p>Limited Time Festival Discount.</p>
+
+<button onclick="claimOffer('FESTIVAL40')">
+Claim Offer
+</button>
+
+</div>
+
+<div class="offer-card">
+
+<h2>Family Offer</h2>
+
+<h1>Buy 4 Get 1</h1>
+
+<p>Book five seats and get one free.</p>
+
+<button onclick="claimOffer('FAMILY5')">
+Claim Offer
+</button>
+
+</div>
+
+<div class="offer-card">
+
+<h2>Senior Citizen</h2>
+
+<h1>25% OFF</h1>
+
+<p>Available for passengers above 60 years.</p>
+
+<button onclick="claimOffer('SENIOR25')">
+Claim Offer
+</button>
+
+</div>
+
+</div>
+
+<div id="message"></div>
+
+<script>
+
+function claimOffer(code){
+
+document.getElementById("message").style.display="block";
+
+document.getElementById("message").innerHTML=
+
+"✅ Offer Applied Successfully!<br><br>Your Coupon Code: <b>"+code+"</b>";
+
+}
+
+</script>
+
+</body>
+</html>

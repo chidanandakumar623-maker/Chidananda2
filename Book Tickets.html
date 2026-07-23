@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Ticket - Bus Booking Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#003366;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.search-box{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.search-box h2{
+    color:#003366;
+    margin-bottom:20px;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.input-box{
+    flex:1;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+.input-box input,
+.input-box select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#ff6600;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#e65c00;
+}
+
+#results{
+    margin-top:30px;
+}
+
+.bus-card{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    margin-bottom:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.bus-card h3{
+    color:#003366;
+}
+
+.details{
+    margin-top:10px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+}
+
+.book-btn{
+    background:green;
+    margin-top:15px;
+}
+
+.book-btn:hover{
+    background:darkgreen;
+}
+
+#bookingMessage{
+    display:none;
+    margin-top:20px;
+    background:#d4edda;
+    color:#155724;
+    padding:15px;
+    border-radius:5px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚌 Book Ticket</h1>
+<p>Search Available Buses and Reserve Your Seat</p>
+</header>
+
+<div class="container">
+
+<div class="search-box">
+
+<h2>Search Bus</h2>
+
+<div class="row">
+
+<div class="input-box">
+<label>From</label>
+<select id="from">
+<option value="">Select City</option>
+<option>Bengaluru</option>
+<option>Mysuru</option>
+<option>Mangalore</option>
+<option>Hubli</option>
+<option>Shivamogga</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>To</label>
+<select id="to">
+<option value="">Select City</option>
+<option>Mysuru</option>
+<option>Bengaluru</option>
+<option>Mangalore</option>
+<option>Hubli</option>
+<option>Shivamogga</option>
+</select>
+</div>
+
+<div class="input-box">
+<label>Travel Date</label>
+<input type="date" id="date">
+</div>
+
+</div>
+
+<button onclick="searchBus()">Search Bus</button>
+
+</div>
+
+<div id="results"></div>
+
+<div id="bookingMessage"></div>
+
+</div>
+
+<script>
+
+const buses=[
+{
+name:"Express Travels",
+number:"KA01AB1234",
+from:"Bengaluru",
+to:"Mysuru",
+time:"07:00 AM",
+fare:350,
+seats:18
+},
+
+{
+name:"Royal Bus",
+number:"KA05CD5678",
+from:"Bengaluru",
+to:"Mangalore",
+time:"09:30 AM",
+fare:650,
+seats:12
+},
+
+{
+name:"City Express",
+number:"KA09EF7890",
+from:"Mysuru",
+to:"Bengaluru",
+time:"03:00 PM",
+fare:350,
+seats:20
+},
+
+{
+name:"Night Rider",
+number:"KA10GH1122",
+from:"Hubli",
+to:"Bengaluru",
+time:"09:00 PM",
+fare:550,
+seats:15
+}
+
+];
+
+function searchBus(){
+
+let from=document.getElementById("from").value;
+let to=document.getElementById("to").value;
+let date=document.getElementById("date").value;
+
+let results=document.getElementById("results");
+results.innerHTML="";
+
+if(from=="" || to=="" || date==""){
+alert("Please fill all fields.");
+return;
+}
+
+let available=buses.filter(bus=>bus.from===from && bus.to===to);
+
+if(available.length===0){
+
+results.innerHTML="<h3>No buses available.</h3>";
+return;
+
+}
+
+available.forEach((bus,index)=>{
+
+results.innerHTML+=`
+
+<div class="bus-card">
+
+<h3>${bus.name}</h3>
+
+<div class="details">
+
+<div><b>Bus No</b><br>${bus.number}</div>
+
+<div><b>Departure</b><br>${bus.time}</div>
+
+<div><b>Fare</b><br>₹${bus.fare}</div>
+
+<div><b>Seats Left</b><br>${bus.seats}</div>
+
+</div>
+
+<button class="book-btn" onclick="bookSeat(${index})">
+Reserve Seat
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function bookSeat(index){
+
+let bus=buses[index];
+
+if(bus.seats<=0){
+
+alert("Sorry! No seats available.");
+return;
+
+}
+
+bus.seats--;
+
+document.getElementById("bookingMessage").style.display="block";
+
+document.getElementById("bookingMessage").innerHTML=
+
+`
+✅ Booking Successful!<br><br>
+
+Bus : <b>${bus.name}</b><br>
+
+Bus Number : <b>${bus.number}</b><br>
+
+Seat Reserved Successfully.<br>
+
+Remaining Seats : <b>${bus.seats}</b>
+
+`;
+
+searchBus();
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Buses</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Header */
+
+.header{
+    background:#004b8d;
+    padding:15px;
+}
+
+.search-box{
+    width:95%;
+    margin:auto;
+    background:#fff;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+    flex-wrap:wrap;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    margin:5px;
+}
+
+.field label{
+    font-size:13px;
+    color:#555555;
+    margin-bottom:5px;
+}
+
+.field select,
+.field input{
+    width:180px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.checkbox{
+    flex-direction:row;
+    align-items:center;
+    gap:8px;
+}
+
+.search-box button{
+    background:#c06a1a;
+    color:#fff;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.search-box button:hover{
+    background:#da7925;
+}
+
+/* Route */
+
+.route{
+    width:95%;
+    margin:20px auto;
+}
+
+.route h2{
+    color:#d5d9dd;
+}
+
+/* Main */
+
+.main{
+    width:95%;
+    margin:auto;
+    display:flex;
+    gap:20px;
+}
+
+/* Filter */
+
+.filter{
+    width:260px;
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+    height:fit-content;
+}
+
+.filter h3{
+    color:#e1e5e9;
+    margin-bottom:15px;
+}
+
+.filter h4{
+    margin:15px 0 10px;
+    color:#333;
+}
+
+.filter label{
+    display:block;
+    margin:8px 0;
+    cursor:pointer;
+}
+
+.filter hr{
+    margin:15px 0;
+}
+
+/* Bus List */
+
+.bus-list{
+    flex:1;
+}
+
+.bus-card{
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+.bus-card h2{
+    color:#ff6600;
+    margin-bottom:8px;
+}
+
+.bus-card p{
+    margin:5px 0;
+}
+
+.bus-card button{
+    margin-top:10px;
+    background:#ff7a00;
+    color:#fff;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.bus-card button:hover{
+    background:#e66b00;
+}
+
+.bus-card button:disabled{
+    background:#999;
+    cursor:not-allowed;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.main{
+    flex-direction:column;
+}
+
+.filter{
+    width:100%;
+}
+
+.search-box{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.field select,
+.field input{
+    width:100%;
+}
+
+.bus-card{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+}
+
+}
+    </style>
+
+<!-- Header -->
+
+<div class="header">
+
+<div class="search-box">
+
+<div class="field">
+
+<label>Starting From</label>
+
+<select id="from">
+
+<option>Bengaluru</option>
+
+<option>Mysuru</option>
+
+<option>Chennai</option>
+
+<option>Hyderabad</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>Going To</label>
+
+<select id="to">
+
+<option>Mysuru</option>
+
+<option>Bengaluru</option>
+
+<option>Chennai</option>
+
+<option>Hyderabad</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>Journey Date</label>
+
+<input type="date" id="date">
+
+</div>
+
+<div class="field">
+
+<label>Return Date</label>
+
+<input type="date">
+
+
+
+
+</div>
+
+<button onclick="searchBus()">
+
+MODIFY
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Route -->
+
+<div class="route">
+
+<h2 id="routeName">
+
+Bengaluru → Mysuru
+
+</h2>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<!-- Filter -->
+
+<div class="filter">
+
+<h3>Filter By</h3>
+
+<hr>
+
+<h4>Bus Type</h4>
+
+<label><input type="checkbox"> AC</label><br>
+
+<label><input type="checkbox"> Non AC</label><br>
+
+<label><input type="checkbox"> Sleeper</label><br>
+
+<label><input type="checkbox"> Seater</label>
+
+<hr>
+
+<h4>Departure</h4>
+
+<label><input type="checkbox"> Before 10 AM</label><br>
+
+<label><input type="checkbox"> 10 AM - 5 PM</label><br>
+
+<label><input type="checkbox"> After 5 PM</label>
+
+</div>
+
+<!-- Bus List -->
+
+<div class="bus-list" id="busList">
+
+<div class="bus-card">
+
+<div>
+
+<h2>2131BNGMNG</h2>
+
+<p>AMBAARI UTSAV (AC Sleeper)</p>
+
+<p><b>Starts :</b> 09:30 PM</p>
+
+<p><b>Arrives :</b> 11:59 PM</p>
+
+</div>
+
+<div>
+
+<h2>₹612</h2>
+
+<p>Available : 0 Seats</p>
+
+<button disabled>
+
+Sold Out
+
+</button>
+
+</div>
+
+</div>
+
+<div class="bus-card">
+
+<div>
+
+<h2>2200CHNMYS</h2>
+
+<p>AMBAARI DREAM CLASS</p>
+
+<p><b>Starts :</b> 04:30 AM</p>
+
+<p><b>Arrives :</b> 07:15 AM</p>
+
+</div>
+
+<div>
+
+<h2>₹483</h2>
+
+<p>Available : 12 Seats</p>
+
+<button onclick="selectSeat('2200CHNMYS')">
+
+ <li><a href="passenger.html">Select seat</a></li>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="bus-card">
+
+<div>
+
+<h2>2043BNGCNR</h2>
+
+<p>AC Sleeper</p>
+
+<p><b>Starts :</b> 08:43 PM</p>
+
+<p><b>Arrives :</b> 11:59 PM</p>
+
+</div>
+
+<div>
+
+<h2>₹473</h2>
+
+<p>Available : 0 Seats</p>
+
+<button disabled>
+
+Sold Out
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+    // Bus Data
+
+const buses = [
+
+{
+from:"Bengaluru",
+to:"Mysuru",
+busNo:"2131BNGMNG",
+name:"AMBAARI UTSAV (AC Sleeper)",
+departure:"09:30 PM",
+arrival:"11:59 PM",
+price:612,
+seat:0
+},
+
+{
+from:"Bengaluru",
+to:"Mysuru",
+busNo:"2200CHNMYS",
+name:"AMBAARI DREAM CLASS",
+departure:"04:30 AM",
+arrival:"07:15 AM",
+price:483,
+seat:12
+},
+
+{
+from:"Bengaluru",
+to:"Mysuru",
+busNo:"2043BNGCNR",
+name:"AC Sleeper",
+departure:"08:43 PM",
+arrival:"11:59 PM",
+price:473,
+seat:0
+},
+
+{
+from:"Bengaluru",
+to:"Chennai",
+busNo:"KSRTC101",
+name:"KSRTC Airavat",
+departure:"10:00 PM",
+arrival:"05:30 AM",
+price:850,
+seat:18
+},
+
+{
+from:"Hyderabad",
+to:"Chennai",
+busNo:"VRL201",
+name:"VRL Travels",
+departure:"08:00 PM",
+arrival:"06:00 AM",
+price:950,
+seat:10
+}
+
+];
+
+// Search Function
+
+function searchBus(){
+
+let from=document.getElementById("from").value;
+
+let to=document.getElementById("to").value;
+
+document.getElementById("routeName").innerHTML=
+
+from+" → "+to;
+
+let result="";
+
+let count=0;
+
+for(let i=0;i<buses.length;i++){
+
+if(buses[i].from==from && buses[i].to==to){
+
+count++;
+
+result+=`
+
+<div class="bus-card">
+
+<div>
+
+<h2>${buses[i].busNo}</h2>
+
+<p>${buses[i].name}</p>
+
+<p><b>Starts :</b> ${buses[i].departure}</p>
+
+<p><b>Arrives :</b> ${buses[i].arrival}</p>
+
+</div>
+
+<div>
+
+<h2>₹${buses[i].price}</h2>
+
+<p>Available : ${buses[i].seat} Seats</p>
+
+${
+buses[i].seat>0
+
+?
+
+`<button onclick="selectSeat('${buses[i].busNo}')">
+
+Select Berth
+
+</button>`
+
+:
+
+`<button disabled>
+
+Sold Out
+
+</button>`
+
+}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+if(count==0){
+
+result="<h2>No buses available.</h2>";
+
+}
+
+document.getElementById("busList").innerHTML=result;
+
+}
+
+// Select Seat
+
+function selectSeat(bus){
+
+localStorage.setItem("SelectedBus",bus);
+
+alert("Bus Selected : "+bus);
+
+window.location.href="seatselection.html";
+
+}
+
+// Filter AC
+
+function filterAC(){
+
+let cards=document.querySelectorAll(".bus-card");
+
+cards.forEach(function(card){
+
+if(card.innerHTML.includes("AC")){
+
+card.style.display="flex";
+
+}
+
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+// Filter Sleeper
+
+function filterSleeper(){
+
+let cards=document.querySelectorAll(".bus-card");
+
+cards.forEach(function(card){
+
+if(card.innerHTML.includes("Sleeper")){
+
+card.style.display="flex";
+
+}
+
+else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+// Show All
+
+function showAll(){
+
+searchBus();
+
+}
+
+// Load Default
+
+window.onload=function(){
+
+searchBus();
+
+}
+// Search Button
+
+function searchBus(){
+
+let from=document.getElementById("from").value;
+let to=document.getElementById("to").value;
+let date=document.getElementById("date").value;
+
+if(from=="" || to==""){
+    alert("Please select From and To locations.");
+    return;
+}
+
+if(date==""){
+    ale("Please select the journey date.")
+    return;
+}
+
+alert("Searching buses from " + from + " to " + to);
+
+document.getElementById("routeName").innerHTML=
+from + " → " + to;
+
+}
+
+// Select Berth Button
+
+function selectSeat(bus){
+
+alert("Seat selected successfully!\n\nBus Number : " + bus);
+
+localStorage.setItem("SelectedBus",bus);
+
+window.location.href="seatselection.html";
+
+}
+
+// Sold Out Button
+
+function soldOut(){
+
+alert("Sorry! Seats are not available for this bus.");
+
+}
+
+// Show All Button
+
+function showAll(){
+
+alert("Showing all available buses.");
+
+}
+
+// AC Filter
+
+function filterAC(){
+
+alert("AC buses are displayed.");
+
+}
+
+// Sleeper Filter
+
+function filterSleeper(){
+
+alert("Sleeper buses are displayed.");
+
+}
+
+// Return Date
+
+function returnDate(){
+
+alert("Return journey selected.");
+
+}
+
+
+
+</script>
+</body>
+</html>

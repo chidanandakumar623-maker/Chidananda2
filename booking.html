@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Booking Management System</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f2f2;
+}
+
+header{
+background:#d84e55;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+color:#d84e55;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#d84e55;
+color:white;
+border:none;
+font-size:18px;
+cursor:pointer;
+border-radius:5px;
+margin-top:10px;
+}
+
+button:hover{
+background:#b63c42;
+}
+
+#ticket{
+display:none;
+margin-top:30px;
+padding:20px;
+border:2px dashed #d84e55;
+background:#fff8f8;
+}
+
+#ticket h3{
+color:green;
+margin-bottom:15px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🚌 Bus Booking Management System</h1>
+</header>
+
+<div class="container">
+
+<h2>Search Bus</h2>
+
+<label>From</label>
+<input type="text" id="from" placeholder="Enter Source">
+
+<label>To</label>
+<input type="text" id="to" placeholder="Enter Destination">
+
+<label>Journey Date</label>
+<input type="date" id="date">
+
+<label>Select Bus</label>
+
+<select id="bus">
+<option value="">Select Bus</option>
+<option>VRL Travels</option>
+<option>KSRTC Airavat</option>
+<option>SRS Travels</option>
+<option>Orange Travels</option>
+</select>
+
+<hr><br>
+
+<h2>Passenger Details</h2>
+
+<input type="text" id="name" placeholder="Passenger Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Select Seat</label>
+
+<select id="seat">
+<option value="">Choose Seat</option>
+<option>A1</option>
+<option>A2</option>
+<option>A3</option>
+<option>A4</option>
+<option>B1</option>
+<option>B2</option>
+<option>B3</option>
+<option>B4</option>
+<option>C1</option>
+<option>C2</option>
+<option>C3</option>
+<option>C4</option>
+</select>
+
+<button onclick="bookTicket()">
+Book Ticket
+</button>
+
+<div id="ticket">
+
+<h3>🎫 Booking Confirmed</h3>
+
+<p><b>Booking ID :</b> <span id="bookingId"></span></p>
+
+<p><b>Passenger :</b> <span id="tName"></span></p>
+
+<p><b>Age :</b> <span id="tAge"></span></p>
+
+<p><b>Gender :</b> <span id="tGender"></span></p>
+
+<p><b>Bus :</b> <span id="tBus"></span></p>
+
+<p><b>Route :</b> <span id="tRoute"></span></p>
+
+<p><b>Date :</b> <span id="tDate"></span></p>
+
+<p><b>Seat :</b> <span id="tSeat"></span></p>
+
+<p><b>Fare :</b> ₹850</p>
+
+<button onclick="window.print()">
+Print Ticket
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function bookTicket(){
+
+let from=document.getElementById("from").value;
+let to=document.getElementById("to").value;
+let date=document.getElementById("date").value;
+let bus=document.getElementById("bus").value;
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let gender=document.getElementById("gender").value;
+let seat=document.getElementById("seat").value;
+
+if(from=="" || to=="" || date=="" || bus=="" ||
+name=="" || age=="" || gender=="" || seat==""){
+
+alert("Please fill all details.");
+return;
+
+}
+
+let booking="BUS"+Math.floor(Math.random()*90000+10000);
+
+document.getElementById("bookingId").innerHTML=booking;
+document.getElementById("tName").innerHTML=name;
+document.getElementById("tAge").innerHTML=age;
+document.getElementById("tGender").innerHTML=gender;
+document.getElementById("tBus").innerHTML=bus;
+document.getElementById("tRoute").innerHTML=from+" ➜ "+to;
+document.getElementById("tDate").innerHTML=date;
+document.getElementById("tSeat").innerHTML=seat;
+
+document.getElementById("ticket").style.display="block";
+
+alert("Ticket Booked Successfully!");
+
+}
+
+</script>
+
+</body>
+</html>

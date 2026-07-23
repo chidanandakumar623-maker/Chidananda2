@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Management System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:420px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h2{
+    text-align:center;
+    color:#003566;
+    margin-bottom:20px;
+}
+
+.input-box{
+    margin-bottom:15px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.input-box input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.radio-group{
+    margin:10px 0;
+}
+
+.radio-group label{
+    font-weight:bold;
+}
+
+.radio-group input{
+    margin-right:5px;
+    margin-left:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#4f1bc7;
+    color:#e6d9d9;
+    font-size:17px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+background:#023e8a;
+}
+
+p{
+    text-align:center;
+    margin-top:15px;
+}
+
+a{
+    color:rgb(0, 8, 255);
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+#registerPage{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="loginPage">
+
+<h2>Bus Management System</h2>
+
+<h2>login</h2>
+
+<div class="input-box">
+<label>Username</label>
+<input type="text" id="loginUser">
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password" id="loginPass">
+</div>
+
+<button onclick="login()">Login</button>
+
+<p>Not Registered?
+<a onclick="showRegister()">Register Here</a>
+</p>
+
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div id="registerPage">
+
+<h2>User Registration</h2>
+
+<div class="input-box">
+<label>Full Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="input-box">
+<label>Email</label>
+<input type="email" id="email">
+</div>
+
+<div class="input-box">
+<label>Username</label>
+<input type="text" id="username">
+</div>
+
+<div class="input-box">
+<label>Password</label>
+<input type="password" id="password">
+</div>
+
+<div class="radio-group">
+<label>Gender</label><br>
+
+<input type="radio" name="gender" value="Male">Male
+
+<input type="radio" name="gender" value="Female">Female
+
+<input type="radio" name="gender" value="Other">Other
+
+<button onclick="register()">Register</button>
+
+<p>Already Registered?
+<a onclick="showLogin()">Login</a>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let registeredUser="";
+let registeredPass="";
+
+function showRegister(){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("registerPage").style.display="block";
+}
+
+function showLogin(){
+document.getElementById("registerPage").style.display="none";
+document.getElementById("loginPage").style.display="block";
+}
+
+function register(){
+
+registeredUser=document.getElementById("username").value;
+registeredPass=document.getElementById("password").value;
+
+if(registeredUser=="" || registeredPass=="")
+{
+alert("Please fill all required fields.");
+return;
+}
+
+alert("Registration Successful!");
+
+showLogin();
+
+}
+
+function login(){
+
+let user=document.getElementById("loginUser").value;
+let pass=document.getElementById("loginPass").value;
+if(user=="acer" && pass=="1234")
+{
+alert("Login Successful!");
+ window.location.href="sample.html";
+
+}
+else
+{
+alert("Invalid Username or Password");
+}
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+

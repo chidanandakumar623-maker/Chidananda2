@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Ticket</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+.header{
+background:#003366;
+color:white;
+padding:15px;
+text-align:center;
+font-size:30px;
+font-weight:bold;
+}
+
+.ticket{
+width:700px;
+margin:30px auto;
+background:white;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+overflow:hidden;
+}
+
+.title{
+background:#ff6600;
+color:white;
+padding:15px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #ddd;
+font-size:18px;
+}
+
+.status{
+text-align:center;
+padding:20px;
+font-size:22px;
+font-weight:bold;
+color:green;
+}
+
+.buttons{
+text-align:center;
+padding:20px;
+}
+
+button{
+
+padding:12px 20px;
+margin:10px;
+border:none;
+background:#003366;
+color:white;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+
+}
+
+button:hover{
+
+background:#ff6600;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+KSRTC AIRAVAT CLUB CLASS
+
+</div>
+
+<div class="ticket">
+
+<div class="title">
+
+BUS E-TICKET
+
+</div>
+
+<table>
+
+<tr>
+<td><b>PNR Number</b></td>
+<td id="pnr"></td>
+</tr>
+
+<tr>
+<td><b>Passenger Name</b></td>
+<td id="name"></td>
+</tr>
+
+<tr>
+<td><b>Mobile Number</b></td>
+<td id="mobile"></td>
+</tr>
+
+<tr>
+<td><b>Bus Name</b></td>
+<td>KSRTC AIRAVAT CLUB CLASS</td>
+</tr>
+
+<tr>
+<td><b>Route</b></td>
+<td>Bengaluru → Mysuru</td>
+</tr>
+
+<tr>
+<td><b>Journey Date</b></td>
+<td id="date"></td>
+</tr>
+
+<tr>
+<td><b>Seat Number</b></td>
+<td id="seat"></td>
+</tr>
+
+<tr>
+<td><b>Boarding Point</b></td>
+<td id="boarding"></td>
+</tr>
+
+<tr>
+<td><b>Dropping Point</b></td>
+<td id="dropping"></td>
+</tr>
+
+<tr>
+<td><b>Total Fare</b></td>
+<td>₹<span id="fare"></span></td>
+</tr>
+
+</table>
+
+<div class="status">
+
+✅ BOOKING CONFIRMED
+
+</div>
+
+<div class="buttons">
+
+<button onclick="printTicket()">
+Print Ticket
+</button>
+
+<button onclick="downloadTicket()">
+Download Ticket
+</button>
+
+<button onclick="goHome()">
+Home
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Load Booking Details
+
+document.getElementById("pnr").innerHTML=
+localStorage.getItem("PNR") || "KSRTC123456";
+
+document.getElementById("name").innerHTML=
+localStorage.getItem("PassengerName") || "Guest";
+
+document.getElementById("mobile").innerHTML=
+localStorage.getItem("PassengerMobile") || "-";
+
+document.getElementById("seat").innerHTML=
+localStorage.getItem("Seats") || "-";
+
+document.getElementById("boarding").innerHTML=
+localStorage.getItem("Boarding") || "-";
+
+document.getElementById("dropping").innerHTML=
+localStorage.getItem("Dropping") || "-";
+
+document.getElementById("fare").innerHTML=
+localStorage.getItem("Fare") || "0";
+
+document.getElementById("date").innerHTML=
+new Date().toLocaleDateString();
+
+// Print
+
+function printTicket(){
+
+window.print();
+
+}
+
+// Download
+
+function downloadTicket(){
+
+alert("Ticket Downloaded Successfully.");
+
+}
+
+// Home
+
+function goHome(){
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

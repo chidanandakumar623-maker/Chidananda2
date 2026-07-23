@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Payment</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:#d84e55;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+width:450px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+
+h2{
+text-align:center;
+color:#d84e55;
+margin-bottom:20px;
+}
+
+.summary{
+background:#f8f8f8;
+padding:15px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.summary p{
+margin:8px 0;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+.row{
+display:flex;
+gap:10px;
+}
+
+.row input{
+flex:1;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+background:#d84e55;
+color:white;
+border:none;
+border-radius:5px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#b63c42;
+}
+
+#success{
+display:none;
+margin-top:20px;
+background:#d4edda;
+padding:20px;
+text-align:center;
+border-radius:8px;
+color:green;
+}
+
+.lock{
+text-align:center;
+color:green;
+font-weight:bold;
+margin-bottom:15px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🚌 Bus Booking Management System</h1>
+
+</header>
+
+<div class="container">
+
+<h2>Secure Payment</h2>
+
+<div class="lock">
+🔒 Secure  Payment Page
+</div>
+
+<div class="summary">
+
+<p><b>Passenger :</b>Ranjith</p>
+
+<p><b>Bus :</b> VRL Travels</p>
+
+<p><b>Seats :</b> A1, A2</p>
+
+<p><b>Total Amount :</b> ₹1000</p>
+
+</div>
+
+<select id="paymentMethod">
+
+<option value="">Select Payment Method</option>
+
+<option>Credit Card</option>
+
+<option>Debit Card</option>
+
+<option>UPI</option>
+<option>phone pay</option>
+
+<option>Net Banking</option>
+
+</select>
+
+<input
+type="text"
+id="card"
+placeholder="Card Number / UPI ID">
+
+<div class="row">
+
+<input
+type="text"
+id="expiry"
+placeholder="MM/YY">
+
+<input
+type="password"
+id="cvv"
+placeholder="CVV">
+
+</div>
+
+<input
+type="text"
+id="holder"
+placeholder="Card Holder Name">
+
+<button onclick="payNow()">
+
+Pay Securely
+
+</button>
+
+<div id="success">
+
+<h2>✅ Payment Successful</h2>
+
+<p>Your ticket has been booked successfully.</p>
+
+<p>Booking Status : Confirmed</p>
+
+<br>
+
+<button onclick="window.print()">
+
+Print Ticket
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function payNow(){
+
+let method=document.getElementById("paymentMethod").value;
+let card=document.getElementById("card").value;
+let expiry=document.getElementById("expiry").value;
+let cvv=document.getElementById("cvv").value;
+let holder=document.getElementById("holder").value;
+
+if(method==""||card==""||expiry==""||cvv==""||holder==""){
+
+alert("Please fill all payment details.");
+
+return;
+
+}
+
+let button=document.querySelector("button");
+
+button.innerHTML="Processing Payment...";
+
+button.disabled=true;
+
+setTimeout(function(){
+
+button.innerHTML="Payment Completed";
+
+document.getElementById("success").style.display="block";
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>

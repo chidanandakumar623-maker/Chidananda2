@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passenger Details</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f2f5f9;
+}
+
+.header{
+background:#0b4f9c;
+color:white;
+padding:15px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+width:60%;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 0 10px gray;
+}
+
+h2{
+color:#ff6600;
+margin-bottom:20px;
+}
+
+.info{
+background:#eef6ff;
+padding:15px;
+border-radius:5px;
+margin-bottom:20px;
+line-height:30px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:15px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:5px;
+font-size:16px;
+}
+
+.button{
+margin-top:25px;
+text-align:center;
+}
+
+button{
+background:#ff6600;
+color:white;
+border:none;
+padding:12px 30px;
+font-size:18px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e65c00;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+BUS BOOKING MANAGEMNET SYSTEM
+
+</div>
+
+<div class="container">
+
+<h2>Passenger Details</h2>
+
+<div class="info">
+
+<p><b>Bus :</b> AIRAVAT CLUB CLASS</p>
+
+<p><b>Route :</b> Bengaluru → Mysuru</p>
+
+<p><b>Seat :</b> <span id="seatNo"></span></p>
+
+<p><b>Fare :</b> ₹<span id="fare"></span></p>
+
+</div>
+
+<label>Passenger Name</label>
+<input type="text" id="name" placeholder="Enter Passenger Name">
+
+<label>Age</label>
+<input type="number" id="age" placeholder="Enter Age">
+
+<label>Gender</label>
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Mobile Number</label>
+<input type="text" id="mobile" placeholder="Enter Mobile Number">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter Email">
+
+<div class="button">
+
+<button onclick="continuePayment()">
+
+ <li><a href="payment1.html">Continue to Payment</a></li>
+
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Load Seat Details
+
+document.getElementById("seatNo").innerHTML =
+localStorage.getItem("Seats") || "Not Selected";
+
+document.getElementById("fare").innerHTML =
+localStorage.getItem("Fare") || "0";
+
+// Validation
+
+function continuePayment(){
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let gender=document.getElementById("gender").value;
+let mobile=document.getElementById("mobile").value;
+let email=document.getElementById("email").value;
+
+if(name==""){
+alert("Please enter passenger name.");
+return;
+}
+
+if(age==""){
+alert("Please enter age.");
+return;
+}
+
+if(gender==""){
+alert("Please select gender.");
+return;
+}
+
+if(mobile.length!=10){
+alert("Enter a valid 10-digit mobile number.");
+return;
+}
+
+if(email==""){
+alert("Please enter email.");
+return;
+}
+
+// Save Details
+
+localStorage.setItem("PassengerName",name);
+localStorage.setItem("PassengerAge",age);
+localStorage.setItem("PassengerGender",gender);
+localStorage.setItem("PassengerMobile",mobile);
+localStorage.setItem("PassengerEmail",email);
+
+alert("Passenger details saved successfully.");
+
+// Next Page
+
+window.location.href="payment.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings | SwiftBus</title>
+
+<link rel="stylesheet" href="settings.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <style>
+        /* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+    transition:.4s;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+    background:#0d47a1;
+    color:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo i{
+    font-size:32px;
+}
+
+.logo h2{
+    font-size:28px;
+}
+
+header h1{
+    font-size:30px;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.settings-card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.settings-card h2{
+    color:#0d47a1;
+    margin-bottom:25px;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+
+.setting{
+    margin-bottom:20px;
+}
+
+.setting label{
+    display:block;
+    margin-bottom:8px;
+    color:#0d47a1;
+    font-weight:bold;
+}
+
+.setting i{
+    margin-right:8px;
+}
+
+.setting input,
+.setting select{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+
+}
+
+.setting input:focus,
+.setting select:focus{
+
+    border-color:#1565c0;
+
+}
+
+/* ===========================
+   TOGGLES
+=========================== */
+
+.toggle-box{
+    margin:30px 0;
+}
+
+.toggle-item{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:18px 0;
+
+}
+
+/* Switch */
+
+.switch{
+    position:relative;
+    display:inline-block;
+    width:55px;
+    height:28px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#ccc;
+    transition:.4s;
+    border-radius:30px;
+}
+
+.slider:before{
+
+    position:absolute;
+    content:"";
+    width:22px;
+    height:22px;
+    left:3px;
+    bottom:3px;
+    background:white;
+    transition:.4s;
+    border-radius:50%;
+
+}
+
+input:checked + .slider{
+    background:#0d47a1;
+}
+
+input:checked + .slider:before{
+    transform:translateX(27px);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:35px;
+
+}
+
+.buttons button{
+
+    background:#0d47a1;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+
+}
+
+.buttons button:hover{
+
+    background:#1565c0;
+    transform:translateY(-3px);
+
+}
+
+.buttons i{
+
+    margin-right:8px;
+
+}
+
+/* ===========================
+   DARK MODE
+=========================== */
+
+body.dark{
+
+    background:#121212;
+    color:white;
+
+}
+
+body.dark .settings-card{
+
+    background:#1f1f1f;
+    color:white;
+
+}
+
+body.dark input,
+body.dark select{
+
+    background:#333;
+    color:white;
+    border:1px solid #555;
+
+}
+
+body.dark label{
+
+    color:#ffffff;
+
+}
+
+body.dark .settings-card h2{
+
+    color:#4da3ff;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+header{
+
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+
+}
+
+.buttons{
+
+    flex-direction:column;
+
+}
+
+.buttons button{
+
+    width:100%;
+
+}
+
+.toggle-item{
+
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+
+}
+
+}
+    </style>
+
+<header>
+
+<div class="logo">
+<i class="fa-solid fa-bus"></i>
+<h2>SwiftBus</h2>
+</div>
+
+<h1>Settings</h1>
+
+</header>
+
+<div class="container">
+
+<div class="settings-card">
+
+<h2>
+<i class="fa-solid fa-gear"></i>
+Application Settings
+</h2>
+
+<!-- Profile Settings -->
+
+<div class="setting">
+
+<label>
+<i class="fa-solid fa-user"></i>
+Full Name
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter Full Name">
+
+</div>
+
+<div class="setting">
+
+<label>
+<i class="fa-solid fa-envelope"></i>
+Email Address
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email">
+
+</div>
+
+<div class="setting">
+
+<label>
+<i class="fa-solid fa-phone"></i>
+Mobile Number
+</label>
+
+<input
+type="text"
+id="mobile"
+placeholder="Enter Mobile Number">
+
+</div>
+
+<div class="setting">
+
+<label>
+<i class="fa-solid fa-lock"></i>
+Change Password
+</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter New Password">
+
+</div>
+
+<!-- Language -->
+
+<div class="setting">
+
+<label>
+<i class="fa-solid fa-language"></i>
+Language
+</label>
+
+<select id="language">
+
+<option value="English">English</option>
+<option value="Kannada">Kannada</option>
+<option value="Hindi">Hindi</option>
+<option value="Tamil">Tamil</option>
+<option value="Telugu">Telugu</option>
+
+</select>
+
+</div>
+
+<!-- Bus Type -->
+
+<div class="setting">
+
+<label>
+<i class="fa-solid fa-bus"></i>
+Preferred Bus Type
+</label>
+
+<select id="busType">
+
+<option>AC Sleeper</option>
+<option>Non AC Sleeper</option>
+<option>Luxury Coach</option>
+<option>Volvo</option>
+<option>Express</option>
+
+</select>
+
+</div>
+
+<!-- Notification -->
+
+<div class="toggle-box">
+
+<div class="toggle-item">
+
+<span>
+<i class="fa-solid fa-bell"></i>
+Enable Notifications
+</span>
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="notification">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<span>
+<i class="fa-solid fa-moon"></i>
+Dark Mode
+</span>
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="darkMode">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<span>
+<i class="fa-solid fa-envelope-circle-check"></i>
+Email Alerts
+</span>
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="emailAlerts">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+<div class="toggle-item">
+
+<span>
+<i class="fa-solid fa-comment-sms"></i>
+SMS Alerts
+</span>
+
+<label class="switch">
+
+<input
+type="checkbox"
+id="smsAlerts">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="buttons">
+
+<button id="saveBtn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save
+
+</button>
+
+<button id="loadBtn">
+
+<i class="fa-solid fa-folder-open"></i>
+
+Load
+
+</button>
+
+<button id="resetBtn">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Reset
+
+</button>
+
+<button id="logoutBtn">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+    // ===============================
+// Load Settings Automatically
+// ===============================
+
+window.onload = function () {
+    loadSettings();
+};
+
+// ===============================
+// Button Events
+// ===============================
+
+document.getElementById("saveBtn").addEventListener("click", saveSettings);
+document.getElementById("loadBtn").addEventListener("click", loadSettings);
+document.getElementById("resetBtn").addEventListener("click", resetSettings);
+document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+// ===============================
+// Dark Mode Toggle
+// ===============================
+
+document.getElementById("darkMode").addEventListener("change", function () {
+
+    if(this.checked){
+        document.body.classList.add("dark");
+    }else{
+        document.body.classList.remove("dark");
+    }
+
+});
+
+// ===============================
+// Save Settings
+// ===============================
+
+function saveSettings(){
+
+    localStorage.setItem("name",
+    document.getElementById("name").value);
+
+    localStorage.setItem("email",
+    document.getElementById("email").value);
+
+    localStorage.setItem("mobile",
+    document.getElementById("mobile").value);
+
+    localStorage.setItem("password",
+    document.getElementById("password").value);
+
+    localStorage.setItem("language",
+    document.getElementById("language").value);
+
+    localStorage.setItem("busType",
+    document.getElementById("busType").value);
+
+    localStorage.setItem("notification",
+    document.getElementById("notification").checked);
+
+    localStorage.setItem("darkMode",
+    document.getElementById("darkMode").checked);
+
+    localStorage.setItem("emailAlerts",
+    document.getElementById("emailAlerts").checked);
+
+    localStorage.setItem("smsAlerts",
+    document.getElementById("smsAlerts").checked);
+
+    alert("✅ Settings Saved Successfully!");
+
+}
+
+// ===============================
+// Load Settings
+// ===============================
+
+function loadSettings(){
+
+    if(localStorage.getItem("name"))
+        document.getElementById("name").value =
+        localStorage.getItem("name");
+
+    if(localStorage.getItem("email"))
+        document.getElementById("email").value =
+        localStorage.getItem("email");
+
+    if(localStorage.getItem("mobile"))
+        document.getElementById("mobile").value =
+        localStorage.getItem("mobile");
+
+    if(localStorage.getItem("password"))
+        document.getElementById("password").value =
+        localStorage.getItem("password");
+
+    if(localStorage.getItem("language"))
+        document.getElementById("language").value =
+        localStorage.getItem("language");
+
+    if(localStorage.getItem("busType"))
+        document.getElementById("busType").value =
+        localStorage.getItem("busType");
+
+    document.getElementById("notification").checked =
+        localStorage.getItem("notification") === "true";
+
+    document.getElementById("darkMode").checked =
+        localStorage.getItem("darkMode") === "true";
+
+    document.getElementById("emailAlerts").checked =
+        localStorage.getItem("emailAlerts") === "true";
+
+    document.getElementById("smsAlerts").checked =
+        localStorage.getItem("smsAlerts") === "true";
+
+    // Apply Dark Mode
+    if(document.getElementById("darkMode").checked){
+        document.body.classList.add("dark");
+    }else{
+        document.body.classList.remove("dark");
+    }
+
+}
+
+// ===============================
+// Reset Settings
+// ===============================
+
+function resetSettings(){
+
+    if(confirm("Are you sure you want to reset all settings?")){
+
+        localStorage.clear();
+
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("mobile").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("language").selectedIndex = 0;
+        document.getElementById("busType").selectedIndex = 0;
+
+        document.getElementById("notification").checked = false;
+        document.getElementById("darkMode").checked = false;
+        document.getElementById("emailAlerts").checked = false;
+        document.getElementById("smsAlerts").checked = false;
+
+        document.body.classList.remove("dark");
+
+        alert("Settings Reset Successfully!");
+
+    }
+
+}
+
+// ===============================
+// Logout
+// ===============================
+
+function logoutUser(){
+
+    if(confirm("Do you want to logout?")){
+
+        alert("Logged out successfully!");
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+// ===============================
+// Auto Save (Optional)
+// ===============================
+
+const fields = document.querySelectorAll("input, select");
+
+fields.forEach(function(field){
+
+    field.addEventListener("change", function(){
+
+        console.log(field.id + " updated");
+
+    });
+
+});
+</script>
+</body>
+</html>
